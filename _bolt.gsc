@@ -1,217 +1,114 @@
+//		HOW DOES THIS WORK
+//
+// 1. Use "+saveBolt" to save a new position
+// 2. Use "+delBolt" to delete the last saved position
+// 3. Use "+startBolt" to start (who would've thought)
+// 4. If you jump, you'll be detached from the bolt movement
+// 5. Use the "boltTime" dvar to change the travel time. This is the TOTAL time to travel between every point. The lower the time, the faster you go. You can use decimal values.
+
 #include common_scripts\utility;
-#include scripts\mp\_util;
-#include scripts\mp\menu\_menuutils;
-#include scripts\mp\menu\_structure;
-#include scripts\mp\_functions;
-
 #include maps\mp\_utility;
-#include maps\mp\gametypes\_hud_util;
-#include maps\mp\perks\_perkfunctions;
-#include maps\mp\perks\_perks;
 
 
-aimbot_calls()
+
+
+
+calls_bolt()
 {
-    self setPersIfUni("aimbotDisable", "Off");
-    self setPersIfUni("aimbotWeapon", "None");
-    self setPersIfUni("aimbotStrength", 0);
-    self setPersIfUni("aimbotDelay", 0);
-    self setPersIfUni("midAirOnly", "Off");
-    self setPersIfUni("everywhereeb", "Off");
-    self setPersIfUni("friendlyweapon", "None");
-    self setPersIfUni("friendlyaimbot", "Off");
-    self setPersIfUni("hmaimbot", "Off");
-    self setPersIfUni("hmweapon", "None");
-    setdvarifuni("headshots", "Off");
-    self thread hmaimbotmonitor();
-    self thread friendlyAimbotMon();
-    self thread aimbot();
+	
+	setDvarIfUninitialized( "boltTime", "Bolt movement travel time (in seconds)" );
+	
+	if(!isDefined(self.pers["boltPoscount"]))
+		self.pers["boltPoscount"] = 0;
+
+	if(isSubStr(getDvar("boltTime"), "(in seconds)"))
+		setDvar("boltTime", 5);
+
+	self thread SaveBoltPos();
+	self thread DeleteBoltPos();
+	self thread BoltStart();
 }
 
-
-
-headshots()
+SaveBoltPos()
 {
-        if(getDvar("headshots") == "On")
-    {
-        setDvar("headshots", "Off");
-    }
-    else 
-    {
-        setDvar("headshots", "On");
-    }
+	  self endon("stopbolt");
+	self endon("disconnect");
+	self notifyOnPlayerCommand("boltSave", "+savebolt");
+
+	for (;;)
+	{
+		self waittill("boltSave");
+
+		self.pers["boltPoscount"] += 1;
+		self.pers["boltOrigin"][self.pers["boltPoscount"]] = self GetOrigin();
+		self IPrintLn("Position ^3#" + self.pers["boltPoscount"] + " ^7saved : " + self.origin );
+	}
+}	
+DeleteBoltPos()
+{
+	 self endon("stopdel");
+	self endon("disconnect");
+	self notifyOnPlayerCommand( "boltDel", "+delbolt" );
+
+	for (;;)
+	{
+		self waittill("boltDel");
+
+		if(self.pers["boltPoscount"] == 0) self IPrintLn("There's nothing to delete");
+		else
+		{
+			self.pers["boltOrigin"][self.pers["boltPoscount"]] = undefined;
+			self IPrintLn( "Position ^3#" + self.pers["boltPoscount"] + " ^7deleted!" );
+			self.pers["boltPoscount"] -= 1;
+		}
+	}
 }
 
-hmweapon()
+BoltStart()
 {
-    if(self getPers("hmweapon") == "None")
-    setPers("hmweapon", self getCurrentWeapon());
-    else
-    setPers("hmweapon", "None");
+	self endon("disconnect");
+	self endon("killbolt");
+	self notifyOnplayerCommand("boltStart", "+startBolt");
+
+	for(;;)
+	{
+		self waittill("boltStart");
+
+		if (self.pers["boltPoscount"] == 0)
+		{
+			self IPrintLn("There's no point(s) to travel to");
+			continue;
+		}
+
+		boltModel = spawn( "script_model", self.origin );
+		boltModel SetModel( "tag_origin" );
+		boltModel EnableLinkTo();
+		self PlayerLinkTo( boltModel, "tag_origin", 1, 360, 360, 360, 360, false );
+		self thread WatchJumping( boltModel );
+
+		for (i=1 ; i < self.pers["boltPoscount"] + 1 ; i++)
+		{
+			boltModel MoveTo( self.pers["boltOrigin"][i], getDvarFloat( "boltTime" ) / self.pers["boltPoscount"], 0, 0 );
+			wait ( getDvarFloat( "boltTime" ) / self.pers["boltPoscount"] );
+		}
+
+		self Unlink();
+		boltModel delete();
+	}
 }
 
-hmaimbot()
+WatchJumping(model)
 {
-    if(self getPers("hmaimbot") == "Off")
-    {
-        self setPers("hmaimbot", "On");
-        self thread hmaimbotmonitor();
-    }
-    else 
-    {
-        self setPers("hmaimbot", "Off");
-        self notify("endhmaimbot");
-    }
-}
+	self endon("disconnect");
+	self notifyOnplayerCommand("detachBolt", "+gostand");
 
-hmaimbotmonitor()
-{
-    self endon("endhmaimbot");
-    self endon("death");
-    self endon("disconnect");
-    aimAt = undefined;
-    for(;;)
-    {
-        self waittill("weapon_fired");
-        bulletLocation = bulletTrace(self getTagOrigin("tag_eye"), vectorScale(anglesToForward(self getPlayerAngles()), 1000000), false, self)["position"];
-        foreach(player in level.players)
-        {
-            if((player == self) || (!isAlive(player)) || (level.teamBased && self.pers["team"] == player.pers["team"]))
-                continue;
-            else 
-                aimAt = player;
-        }
-        if(self getCurrentWeapon() == self getPers("hmweapon"))
-            aimAt thread [[level.callbackPlayerDamage]](self, self, 1, 8, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0, 0, 0), (0, 0, 0), "body", 0, 0);
-    }
-}
+	for(;;)
+	{
+		self waittill("detachBolt");
 
-friendlyWeapon()
-{
-    if(self getPers("friendlyweapon") == "None")
-    setPers("friendlyweapon", self getCurrentWeapon());
-    else
-    setPers("friendlyweapon", "None");
-}
-
-friendlyAimbot()
-{
-    if(self getPers("friendlyaimbot") == "Off")
-        self setPers("friendlyaimbot", "On");
-    else 
-        self setPers("friendlyaimbot", "Off");
-}
-
-friendlyAimbotMon()
-{
-    self endon("disconnect");
-    self endon("death");
-    aimAt = undefined;
-    for(;;)
-    {
-        self waittill("weapon_fired");
-        bulletLocation = bulletTrace(self getTagOrigin("tag_eye"), vectorScale(anglesToForward(self getPlayerAngles()), 1000000), false, self)["position"];
-        foreach(player in level.players)
-        {
-            if((player == self) || (!isAlive(player)) || (level.teamBased && self.pers["team"] != player.pers["team"]))
-                continue;
-            else 
-                aimAt = player;
-        }
-        if(distance(aimAt.origin, bulletLocation) < 99999)
-            if(self getCurrentWeapon() == self getPers("friendlyweapon"))
-                aimAt thread [[level.callbackPlayerDamage]](self, self, 50, 1, "MOD_RIFLE_BULLET", self getCurrentWeapon(), bulletLocation, bulletLocation, "body", 0, 0);
-    }
-}
-
-aimbotWeapon()
-{
-    if(self getPers("aimbotWeapon") == "None")
-    setPers("aimbotWeapon", self getCurrentWeapon());
-    else
-    setPers("aimbotWeapon", "None");
-}
-
-midAirOnly()
-{
-    if(self getPers("midAirOnly") == "Off")
-        self setPers("midAirOnly", "On");
-    else 
-        self setPers("midAirOnly", "Off");
-}
-
-everywhereeb()
-{
-    if(self getPers("everywhereeb") == "Off")
-        self setPers("everywhereeb", "On");
-    else 
-        self setPers("everywhereeb", "Off");
-}
-
-aimbot()
-{
-    self endon("disconnect");
-    self endon("death");
-    self endon("end_aimbot");
-    aimAt = undefined;
-    for(;;)
-    {
-        self waittill("weapon_fired");
-        self thread headshots1();
-        if(getPers("everywhereeb") == "On")
-        if(self getCurrentWeapon() == self.pers["aimbotWeapon"])
-        {
-            for(i = 0; i < level.players.size; i++)
-            {
-
-                if(level.players[i].pers["team"] != self.pers["team"])
-                {
-                    //level.players[i] thread [[level.callbackPlayerDamage]]( self, self, 999999, 8, "MOD_HEAD_SHOT", self getCurrentWeapon(), (0,0,0), (0,0,0), "neck", 0, 0 );
-                    level.players[i] thread [[level.callbackPlayerDamage]]( self, self, 999999, 8, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0,0,0), (0,0,0), getDvar("hit"), 0, 0 );
-                }
-            }
-        }
-
-        if(getPers("aimbotStrength") > 0)
-        {
-            bulletLocation = bulletTrace(self getTagOrigin("tag_eye"), vectorScale(anglesToForward(self getPlayerAngles()), 1000000), false, self)["position"];
-            foreach(player in level.players)
-            {
-                if((player == self) || (!isAlive(player)) || (level.teamBased && self.pers["team"] == player.pers["team"]))
-                    continue;
-                else 
-                    aimAt = player;
-            }
-            if(distance(aimAt.origin, bulletLocation) < getPers("aimbotStrength"))
-            {
-                if(self getCurrentWeapon() == self.pers["aimbotWeapon"])
-                {
-                    if(self.pers["midAirOnly"] == "On" && !self isOnGround() || self.pers["midAirOnly"] == "Off")
-                    {
-                        if(level.players[0] getPers("aimbotDisable") == "Off")
-                        {
-                            if(self getPers("aimbotDelay") > 0)
-                            {
-                                aimAt thread [[level.callbackPlayerDamage]](self, self, 5, 8, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0, 0, 0), (0, 0, 0), getDvar("hit"), 0, 0);
-                                wait self getPers("aimbotDelay");
-                                aimAt thread [[level.callbackPlayerDamage]](aimAt, aimAt, 9999, 8, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0, 0, 0), (0, 0, 0), getDvar("hit"), 0, 0);
-                            }
-                            else
-                                aimAt thread [[level.callbackPlayerDamage]](self, self, 9999, 8, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0, 0, 0), (0, 0, 0), getDvar("hit"), 0, 0);
-                        }
-                        else 
-                            self iPrintLn("^1Aimbot Disabled by Host");
-                    }
-                }
-            }
-        }
-    }
-}
-headshots1()
-{
-    setdvarifuni("hit", "body");
-    if(getDvar("headshots") == "Off")
-    setDvar("hit", "body");
-    else
-    setDvar("hit", "head");
+		self Unlink();
+		model delete();
+		self notify("killbolt");
+		self thread BoltStart();
+	}
 }

@@ -1,232 +1,210 @@
 #include common_scripts\utility;
 #include maps\mp\_utility;
 #include maps\mp\gametypes\_hud_util;
+
 #include scripts\mp\_util;
 #include scripts\mp\menu\_menuutils;
-#include scripts\mp\menu\_structure;
 #include scripts\mp\_functions;
+#include scripts\mp\_aimbot;
+#include scripts\mp\_binds;
 
-binds_calls()
+
+cfg_calls()
 {
-    self setupBind("dvarbind", "Off", ::dvarbind);
-
-    self setupBind("velbind", "Off", ::velbind);
-    self setupBind("vel2bind", "Off", ::vel2bind);
-    self setupBind("killbotbind", "Off", ::killbotbind);
-    self setupBind("nacmodbind", "Off", ::nacmodbind);
-    self setupBind("saveloc", "Off", ::saveLocBind);
-    self setupBind("loadloc", "+actionslot 2", ::loadLocBind);
-    self setupBind("forcebind", "Off", ::forcebind);
-    self setupBind("forcebindHold", "Off", ::forcebindHold);
-    self setupBind("botmantlebind", "Off", ::botmantlebind);
-    self setupBind("ebotvelbind", "Off", ::ebotvelbind);
-    self setupBind("botkilltest", "Off", ::botkilltest);
-    self setupBind("fbotvelbind", "Off", ::fbotvelbind);
-    self setupBind("gunlockbind", "Off", ::gunlockbind);
-    self setupBind("instaswap", "Off", ::zaliumInsta);
-    self setupBind("zaliumInsta", "Off", ::zaliumInsta);
-    self setupBind("cppos", "Off", ::cppos);
-    self setupBind("ammobind", "Off", ::ammobind);
-    self setupBind("dropdeletebind", "Off", ::dropdeletebind);
-    self setupBind("radiusdmgbind", "Off", ::radiusdmgbind);
-    self setupBind("anim2bind", "Off", ::anim2bind);
-    self setupBind("animbind", "Off", ::animbind);
-    self setupBind("stunsbind", "Off", ::stunsbind);
-    self setupBind("flashbind", "Off", ::flashbind);
-    self setupBind("kssplashbind", "Off", ::kssplashbind);
-    self setupBind("FriendlyKnock", "Off", ::FriendlyKnock);
-    self setupBind("illusion", "Off", ::illusion);
-    self setupBind("cpmala", "Off", ::cpmala);
-    self setupBind("predmala", "Off", ::predmala);
-    self setupBind("damagebind", "Off", ::damagebind);
-    self setupBind("damagenobind", "Off", ::damagenobind);
-    self setupBind("finalstandbind", "Off", ::finalstandbind);
-    self setupBind("laststandbind", "Off", ::laststandbind);
-    self setupBind("hostmigrabind", "Off", ::hostmigrabind);
-    self setupBind("hitmarker1", "Off", ::hitmarker1);
-    self setupBind("omabind", "Off", ::omabind);
-    self setupBind("dropbind", "Off", ::dropbind);
-    self setupBind("destroytac", "Off", ::destroytac);
-    self setupBind("thirdeyebind", "Off", ::thirdeyebind);
-    self setupBind("swapbind", "Off", ::swapbind); 
-    self setupBind("smooth2", "Off", ::smooth2); 
-    self setupBind("blastbind", "Off", ::blastbind);
-    self setupBind("boltbind", "Off", ::boltbind);
-    self setupBind("mishycanswapreloadrepeaterbind", "Off", ::mishycanswapreloadrepeaterbind);
-    self setupBind("fakeempbind", "Off", ::fakeempbind);
-
-
-    setDvarIfUninitialized("Anim", 24);
-    setDvarIfUninitialized("Anim2", 14);
-
-
-
+    if(self isHost())
+    {
+  self thread cclassbind1();
+  self thread cclassbind2();
+  self thread cclassbind3();
+  self thread cclassbind4();
+  self thread cclassbind5();
+  self thread cclassbind6();
+  self thread cclassbind7();
+  self thread cclassbind8();
+  self thread cclassbind9();
+  self thread cclassbind10();
+  self thread dvarposition();
+  self thread dvarvelocity();
+  self thread dvarviewangle();
+  self thread forceshot();
+  self thread doCpMala();
+  self thread doPredMala();
+  self thread cfgsuitrepeaters();
+  self thread illusionsta();
+  self thread omabag();
+  self thread giveGunlock();
+  self thread takeweapshax();
+  self thread spectator();
+  self thread damage();
+  self thread killbind();
+  self thread posBot();
+  self thread velBot();
+  self thread blowtankcfg();
+  self thread triplehpcfg();
+  self thread cfgprone();
+  self thread chimthing();
+  self thread fakehitmarker();  
+  self thread dropdeletecfg();
+  self thread takewepcfg();
+  self thread splashstreak4();
+  self thread mantlebot();
+  self thread cfgcanswap();
+  self thread stuncfg();
+  self thread ammocfg();
+  self thread cpdrop();
+  self thread destroytaccfg();
+  self thread flashcfg();
+  self thread thirdeyecfg();
+  self thread nacmodfg();
+  self thread plantbar();
+  self thread dsweap();
+  self thread scavcfg();
+  self thread damage2();
+  self thread cfgsmooth();
+  self thread fakeconnect();
+  self thread fakeconnect2();
+    }
 }
 
-dropdeletebind(bind, endonon)
+fakeconnect2()
 {
-self endon("stop" + endonon);
+   self endon("disconnect");
+   for (;;)
+   {
+      self notifyOnPlayerCommand("fakeconnect2", "+connect2");
+	  self waittill("fakeconnect2");
+	  self iPrintLn("your mom Connected");
+   }
+}
+
+fakeconnect()
+{
+   self endon("disconnect");
+   for (;;)
+   {
+      self notifyOnPlayerCommand("fakeconnect", "+connect");
+	  self waittill("fakeconnect");
+	  self iPrintLn("Cristiano Ronaldo Connected");
+   }
+}
+
+
+cfgsmooth()
+{
+for(;;)
+{
+self notifyOnPlayerCommand("cfgsmooth", "+smooth");
+self waittill ("cfgsmooth");
+setDvar("sv_padPackets", 4000);
+waitframe();
+//self freezeControlsWrapper( true );
+self Unlink();
+self disableWeapons();
+waitframe();
+self enableWeapons();
+waitframe();
+self Unlink();
+setDvar("sv_padPackets", self.pers["lagmenu"]);
+if(!isDefined (self.pers["lagmenu"]))
+{
+setDvar("sv_padpackets", 0);
+}
+}
+}
+
+scavcfg()
+{
+  for (;;)
+  {
+     self notifyOnPlayerCommand("scavcfg", "+scav");
+	 self waittill("scavcfg");
+                self maps\mp\gametypes\_damagefeedback::updateDamageFeedback( "scavenger" );
+            self playLocalSound( "scavenger_pack_pickup" );
+            self setWeaponAmmoClip(self getCurrentWeapon(),0);
+            self setWeaponAmmoStock(self getCurrentWeapon(),999);
+  }
+}
+dsweap()
+{
+  for (;;)
+  {
+     self notifyOnPlayerCommand("ds", "+disable");
+	 self waittill("ds");
+	 self disableweapons();
+	 self notifyOnPlayerCommand("ds2", "-disable");
+	 self waittill("ds2");
+	 self enableweapons();
+  }
+}
+
+plantbar()
+{
+    setDvarIfUninitialized("barduration", 2);
+	for(;;)
+	{
+	self notifyOnPlayerCommand("barbar","+bar");
+	self waittill("barbar");
+	waitframe();
+	self thread Custom_Omabar();
+	}
+}
+
+
+Custom_Omabar()
+{
+   self playLocalSound( "foly_onemanarmy_bag3_plr" );
+    wduration = getDvarFloat("barduration");
+    NSB = createPrimaryProgressBar( 25 );
+    NSBText = createPrimaryProgressBarText( 10 );
+    NSBText settext( &"MPUI_CHANGING_KIT" );
+    NSB updateBar( 0, 1 / wduration );
+    for ( waitedTime = 0;waitedTime < wduration && isAlive( self ) && !level.gameEnded;
+    waitedTime += 0.05 )wait ( 0.05 ); 
+    NSB destroyElem();
+    NSBText destroyElem();
+}
+
+custom_bar2(duration, split)
+{
+	self endon( "disconnect" );
+	
+	self playLocalSound( "foly_onemanarmy_bag3_plr" );
+	self.pers["useBar"] = createPrimaryProgressBar( 25 ); //Change this to whatever you want.
+	self.pers["useBarText"] = createPrimaryProgressBarText( 25 ); //Change this to whatever you want.
+	self.pers["useBarText"] setText( "Suck A Nigga Dick Or Sumn" ); //Change this to whatever you want.
+
+	self.pers["useBar"] updateBar( 0, split / duration );
+	for ( waitedTime = 0; waitedTime < duration && isAlive( self ) && !level.gameEnded; waitedTime += 0.05 )
+		wait ( 0.05 );
+	
+	self.pers["useBar"] destroyElem();
+	self.pers["useBarText"] destroyElem();
+}
+
+destroy_all_bars()
+{
+    self endon("disconnect");
+    self endon("stop_del_bar");
     for(;;)
     {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
-            self thread drop_weapon();
-            self thread delete_dropped_weapon();
-            //self iPrintLnBold("Weapon Respawned");
-        }
+        self notifyOnPlayerCommand("db", "+db"); 
+        self waittill("db");
+        self.pers["useBar"] destroyElem();
+        self.pers["useBarText"] destroyElem();
+        waitframe();
     }
 }
 
 
-blastbind(bind, endonon) 
+nacmodfg()
 {
-    self endon("stop" + endonon);
-    if (!isdefined(self.blastShieldActive)) {
-        self.blastShieldActive = "Off";
-    }
-    for (;;) 
-    {
-        self waittill(bind);
-
-        if (!self isInMenu()) 
-        {  
-            if (self.blastShieldActive == "Off") 
-            {
-                self VisionSetNakedForPlayer("black_bw", 0.15);
-                wait(0.15);
-                self _setPerk("_specialty_blastshield");
-                self VisionSetNakedForPlayer(getDvar("mapname"), 0);
-                self playSoundToPlayer("item_blast_shield_on", self);
-
-                self.blastShieldActive = "On";
-            } 
-            else if (self.blastShieldActive == "On") 
-            {
-                self VisionSetNakedForPlayer("black_bw", 0.15);
-                wait(0.15);
-                self _unsetPerk("_specialty_blastshield");
-                self VisionSetNakedForPlayer(getDvar("mapname"), 0);
-                self playSoundToPlayer("item_blast_shield_off", self);
-
-                self.blastShieldActive = "Off";
-            }
-        }
-    }
-}
-
-
-
-
-ammobind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {  
-            self setWeaponAmmoClip(getDvar("primary_weapon"), getDvarInt("primary_clip"));
-            self setWeaponAmmoStock(getDvar("primary_weapon"), getDvarInt("primary_stock"));
-            self setWeaponAmmoClip(getDvar("secondary_weapon"), getDvarInt("secondary_clip"));
-            self setWeaponAmmoStock(getDvar("secondary_weapon"), getDvarInt("secondary_stock"));
-        }
-    }
-}
-
-cppos(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
-        setDvar("function_carepackphysic", 1);
-        x = getDvarFloat("cpposx");
-        y = getDvarFloat("cpposy");
-        z = getDvarFloat("cpposz");
-        level maps\mp\killstreaks\_airdrop::doFlyBy( self, (x,y,z), randomFloat( 360 ), "airdrop" );
-        self notify("airDropMarkerActivate");
-        wait 5;
-        }
-    }
-}
-
-dropbind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
+    self endon("disconnect");
+	self endon("death");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("nacmodcfg", "+nac");
+		self waittill("nacmodcfg");
         {
-            x = self dropitem(self getCurrentWeapon());
-        }
-    }
-}
-
-omabind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            my_weapon = self getCurrentWeapon();
-            self takeWeapon(my_weapon);
-            waitframe();
-            self giveWeapon("onemanarmy_mp");
-            self switchToWeapon("onemanarmy_mp");
-        }
-    }
-}
-
-predmala(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-          Weap = self getCurrentWeapon();
-          self takeWeapon(Weap);
-          self GiveWeapon( "killstreak_predator_missile_mp" );
-          self switchToWeapon("killstreak_predator_missile_mp");
-          wait 0.1;
-          self giveWeapon(Weap,0);
-        }
-    }
-}
-
-cpmala(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            Weap = self getCurrentWeapon();
-            self takeWeapon(Weap);
-            self giveWeapon("airdrop_marker_mp");
-            self switchToWeapon("airdrop_marker_mp");
-            wait 0.1;
-            self giveWeapon(Weap, 0);
-        }
-    }
-}
-
-nacmodbind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
         x = getDvar("nacmod1");
         y = getDvar("nacmod2");
         nacmodD = self getCurrentWeapon();
@@ -254,583 +232,50 @@ self endon("stop" + endonon);
             self giveWeapon(y, 0, akimbo);
             self setweaponammoclip(y, clip );
             self setweaponammostock(y, stock );
+
         }
     }
 }
 }
 
-saveLocBind(bind, endonon)
+thirdeyecfg()
 {
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu() && self getStance() == "crouch")
-        {
-            self savepos();
-        }
-    }
-}
-
-loadLocBind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu() && self getStance() == "crouch")
-        {
-            self loadpos();
-            if(self getPers("cponpos") == "On")
-            {
-                level.airDropCrates = getEntArray( "care_package", "targetname" );
-                level.oldAirDropCrates = getEntArray( "airdrop_crate", "targetname" );
-
-                if ( level.airDropCrates.size  <  1 )
-                {
-                carepack = self thread maps\mp\killstreaks\_airdrop::dropTheCrate( self.pers["cp_location"] + (0,0,40), "airdrop", self.pers["cp_location"] + (0,0,40), true, undefined, self.pers["cp_location"] + (0,0,40));
-                self notify("drop_crate");
-                }
-            }
-        }
-    }
-}
-
-forcebind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            currentoffhand = self GetCurrentOffhand();
-            if (currentoffhand == "throwingknife_mp" || currentoffhand == "throwingknife_rhand_mp")
-            {
-            self setWeaponAmmoClip(currentoffhand, 9999);
-            self GiveMaxAmmo(currentoffhand);
-            wait 0.05;
-
-            self[[game[self.team + "_model"]["SNIPER"]]]();
-            waitframe();
-            self[[game[self.team + "_model"]["GHILLIE"]]]();
-            exec("+frag;-frag");
-            }
-        }
-    }
-}
-
-forcebindHold(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            currentoffhand = self GetCurrentOffhand();
-            if (currentoffhand == "throwingknife_mp" || currentoffhand == "throwingknife_rhand_mp")
-            {
-            self setWeaponAmmoClip(currentoffhand, 9999);
-            self GiveMaxAmmo(currentoffhand);
-            wait 0.05;
-
-            self[[game[self.team + "_model"]["SNIPER"]]]();
-            waitframe();
-            self[[game[self.team + "_model"]["GHILLIE"]]]();
-            exec("+frag");
-            wait 0.5;
-            self illusionfun();
-            wait 0.5;
-            exec("-frag");
-            }
-        }
-    }
-}
-
-
-
-gunlockbind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            FPS = getDvarInt("com_maxfps");
-            currentWeapon = self getCurrentWeapon();
-            currentWeaponParts = strTok(currentWeapon, "_");
-            nextWeapon = self getNextWeapon(currentWeapon);
-            nextWeaponParts = strTok(nextWeapon, "_");
-            
-            if(isSlowDrop(nextWeaponParts[0]) == true)
-            {
-                switch(currentWeaponParts[0])
-                {
-                    case "aa12":
-                    case "ak47":
-                    case "fal":
-                    case "m21":
-                    case "m240":
-                    case "mg4":
-                    case "rpd":
-                        waitTime = 0.6;
-                    case "at4":
-                    case "scar":
-                        waitTime = 0.66;
-                    case "aug":
-                        waitTime = 0.532;
-                    case "barrett":
-                        waitTime = 0.699;
-                        break;
-                    case "beretta393":
-                    case "beretta":
-                    case "coltanaconda":
-                    case "deserteagle":
-                    case "m16":
-                    case "m4":
-                    case "masada":
-                    case "usp":
-                        waitTime = 0.449;
-                        break;
-                    case "cheytac":
-                        waitTime = 1.2;
-                        break;
-                    case "famas":
-                    case "fn2000":
-                    case "m1014":
-                    case "spas12":
-                    case "striker":
-                    case "m79":
-                    case "onemanarmy":
-                        waitTime = 0.829;
-                        break;
-                    case "glock":
-                    case "kriss":
-                    case "mp5k":
-                    case "airdrop_marker":
-                        waitTime = 0.5;
-                        break;
-                    case "javelin":
-                    case "model1887":
-                    case "sa80":
-                        waitTime = 0.75;
-                        break;
-                    case "p90":
-                    case "ump":
-                        waitTime = 0.8;
-                        break;
-                    case "pp2000":
-                    case "tmp":
-                        waitTime = 0.419;
-                        break;
-                    case "tavor":
-                        waitTime = 0.55;
-                        break;
-                    case "rpg":
-                        waitTime = 0.467;
-                        break;
-                    case "riotshield":
-                        waitTime = 0.58;
-                        break;
-                    default:
-                        waitTime = 0;
-                        self iPrintLn("^1Weapon Not Defined Yet");
-                        break;
-                }
-            }
-            else if(isQuickDrop(nextWeaponParts[0]) == true)
-            {
-                switch(currentWeaponParts[0])
-                {
-                    case "aa12":
-                    case "ak47":
-                    case "at4":
-                    case "aug":
-                    case "barrett":
-                    case "beretta393":
-                    case "beretta":
-                    case "cheytac":
-                    case "coltanaconda":
-                    case "deserteagle":
-                    case "fal":
-                    case "famas":
-                    case "fn2000":
-                    case "glock":
-                    case "m1014":
-                    case "m16":
-                    case "m21":
-                    case "m4":
-                    case "masada":
-                    case "model1887":
-                    case "mp5k":
-                    case "p90":
-                    case "tmp":
-                    case "pp2000":
-                    case "sa80":
-                    case "scar":
-                    case "spas12":
-                    case "striker":
-                    case "rpg":
-                    case "m79":
-                    case "usp":
-                    case "airdrop_marker":
-                    case "onemanarmy":
-                    case "tavor":
-                        waitTime = 0.25;
-                        break;
-                    case "javelin":
-                        waitTime = 0.349;
-                        break;
-                    case "kriss":
-                        waitTime = 0.259;
-                        break;
-                    case "m240":
-                    case "mg4":
-                    case "rpd":
-                        waitTime = 0.4;
-                        break;
-                    case "riotshield":
-                        waitTime = 0.3;
-                        break;
-                    default:
-                        waitTime = 0;
-                        self iPrintLn("^1Weapon Not Defined Yet");
-                        break;
-                }
-            }
-            else 
-            {
-                waitTime = 0;
-                self iPrintLn("^1Error");
-            }
-            
-            if(waitTime != 0)
-            {
-                setDvar("com_maxfps", 58);
-                self switchToWeapon(nextWeapon);
-                wait waitTime;
-                [[game[self.pers["team"]+"_model"]["SNIPER"]]]();
-                waitframe();
-                [[game[self.pers["team"]+"_model"]["GHILLIE"]]]();
-                setDvar("com_maxfps", FPS);
-            }
-        }
-    }
-}
-
-isSlowDrop(weapon)
-{
-    switch(weapon)
-    {
-        case "riotshield":
-        case "ak47":
-        case "m16":
-        case "m4":
-        case "fn2000":
-        case "masada":
-        case "famas":
-        case "fal":
-        case "scar":
-        case "tavor":
-        case "mp5k":
-        case "uzi":
-        case "p90":
-        case "kriss":
-        case "ump45":
-        case "barrett":
-        case "wa2000":
-        case "m21":
-        case "cheytac":
-        case "rpd":
-        case "sa80":
-        case "mg4":
-        case "m240":
-        case "aug":
-        case "pp2000":
-        case "tmp":
-        case "glock":
-        case "beretta393":
-        case "m79":
-        case "rpg":
-        case "thumper":
-        case "at4":
-        case "stinger":
-        case "javelin":
-        case "ranger":
-        case "model1887":
-        case "striker":
-        case "aa12":
-        case "m1014":
-        case "spas12":
-        case "onemanarmy":
-            return true;
-        default:
-            return false;
-    }
-}
-
-isQuickDrop(weapon)
-{
-    switch(weapon)
-    {
-        case "beretta":
-        case "usp":
-        case "deserteagle":
-        case "coltanaconda":
-        case "tmp":
-        case "cheytac":
-            return true;
-        default:
-            return false;
-    }
-}
-
-smooth2(button, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(button);
-        if(!self isInMenu())
-        {    
-            self setSpawnWeapon(self getCurrentWeapon());
-            self instashoot();
-            self setweaponanim(1);
-            wait 0.01;
-        }
-    }
-}
-
-zaliumInsta(bind, endonon)
-{    
-    self endon("stop" + endonon);
-    for(;;)
+    self endon("disconnect");
+	self endon("death");
+	for(;;)
 	{
-        self waittill(bind);
-        if(!self isInMenu())
+		self notifyOnPlayerCommand("thirdeye", "+thirdeye");
+		self waittill("thirdeye");
         {
-		nacmod = self getCurrentWeapon();
-		if (nacmod == self.PrimaryWeapon)
-		{
-			Secondary = self.SecondaryWeapon;
-			wait .05;
-			self SetSpawnWeapon( secondary );
-		}
-		else if (nacmod == self.SecondaryWeapon)
-		{
-			Primary = self.PrimaryWeapon;
-			wait .05;
-			self SetSpawnWeapon( primary );
-        }
-		}
-	}
-}
-
-instaswap(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            self illusionfun();
-            waitframe();
-            self setSpawnWeapon(self getNextWeapon());
+        self thread maps\mp\_flashgrenades::applyFlash(0, 0);
         }
     }
 }
 
-vel2bind(bind, endonon)
+flashcfg()
 {
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
-        velx = getDvarInt("velx2");
-		velz = getDvarInt("velz2");
-		vely = getDvarInt("vely2");
-		
-		self setVelocity((velx,velz,vely));
-        }
-    }
-}
-
-velbind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
-        velx = getDvarInt("velx");
-		velz = getDvarInt("velz");
-		vely = getDvarInt("vely");
-		
-		self setVelocity((velx,velz,vely));
-        }
-    }
-}
-
-
-fbotvelbind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
+	self endon("disconnect");
+	self endon("death");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("flash", "+flash");
+		self waittill("flash");
         {
-        foreach ( player in level.players )
-		if(isSubStr(player.guid, "bot"))
-        if(player.pers["team"] == self.pers["team"])
-        {
-	        botx = getDvarFloat("fbotvelx");
-	        botz = getDvarFloat("fbotvelz");
-	        boty = getDvarFloat("fbotvely");
-	        player setVelocity((botx,botz,boty));
-            player.pers["savePoss"] = player.origin;
-            player.pers["saveAngs"] = player.angles;
-            wait 4;
-		    player setOrigin( player.pers["savePoss"] );
-		    player setPlayerAngles( player.pers["saveAngs"] );
-            player setVelocity((0,0,0));
-        }
-        }
-    }
-}
-
-ebotvelbind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-        foreach ( player in level.players )
-		if(isSubStr(player.guid, "bot"))
-        if(player.pers["team"] != self.pers["team"])
-        {
-	        botx = getDvarFloat("ebotvelx");
-	        botz = getDvarFloat("ebotvelz");
-	        boty = getDvarFloat("ebotvely");
-	        player setVelocity((botx,botz,boty));
-            player.pers["savePoss"] = player.origin;
-            player.pers["saveAngs"] = player.angles;
-            wait 4;
-		    player setOrigin( player.pers["savePoss"] );
-		    player setPlayerAngles( player.pers["saveAngs"] );
-            player setVelocity((0,0,0));
-        }
-        }
-    }
-}
-
-botmantlebind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-        foreach ( player in level.players )
-		if(isSubStr(player.guid, "bot"))
-        {
-        player.pers["savePoss"] = player.origin;
-        player.pers["saveAngs"] = player.angles;
-        player ForceMantle();
-        wait 1.1;
-		player setOrigin( player.pers["savePoss"] );
-		player setPlayerAngles( player.pers["saveAngs"] ); 
-        }
-        }
-    }
-}
-
-dvarbind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
-            x = getDvar("dvartog");
-            value1 = getDvarInt("dvartog1");
-            value2 = getDvarInt("dvartog2");
-            self setPersIfUni("value", "Off");
-            if(self getPers("value") == "Off")
-            {
-                self setPers("value", "On");
-                setDvar(x, value1);
+            self playLocalSound( "grenade_explode_default" );
+            wait .05;
+            self thread maps\mp\_flashgrenades::applyFlash(2, 2);
             }
-            else
-            {
-                self setPers("value", "Off");
-                setDvar(x, value2);
-            }
-        }
-    }
+}
 }
 
-FriendlyKnock(bind, endonon)
+destroytaccfg()
 {
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            self thread maps\mp\gametypes\_damagefeedback::updateDamageFeedback();
-            self thread [[level.callbackPlayerDamage]]( self, self, 50, 0, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0,0,0), (0,0,0), "j_mainroot", 0 ); //use if reflect ff
-            self playlocalsound("MP_hit_alert");
-        }
-    }
-}
-
-illusion(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            my_weapon = self getCurrentWeapon();
-            self setSpawnWeapon(my_weapon);
-        }
-    }
-}
-
-hitmarker1(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            self thread maps\mp\gametypes\_damagefeedback::updateDamageFeedback();
-            //self thread [[level.callbackPlayerDamage]]( self, self, 60, 0, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0,0,0), (0,0,0), "j_mainroot", 0 ); //use if reflect ff
-            self playlocalsound("MP_hit_alert");
-        }
-    }
-}
-
-destroytac(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
+	self endon("disconnect");
+	self endon("death");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("destroytac", "+destroytac");
+		self waittill("destroytac");
         {
             self thread maps\mp\gametypes\_hud_message::SplashNotify( "denied", 20 );
             self hitmarker();
@@ -838,360 +283,775 @@ destroytac(bind, endonon)
     }
 }
 
-fakepickupbind(bind, endonon)
+
+cpdrop()
 {
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            akimbo = false;
-            x = getDvar("drop_weapon_name");
-            my_weapon = self getCurrentWeapon();
-            self takeWeapon(my_weapon);
-            waitframe();
-            waitframe();
-            waitframe();
-            self playlocalsound("weap_pickup");
-            if(isSubStr(x, "akimbo"))
-                akimbo = true;
-            self giveWeapon(x, 0, akimbo);
-            self switchToWeapon(x);
-        }
+	self endon("disconnect");
+	self endon("death");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("cpdrop", "+cpdrop");
+		self waittill("cpdrop");
+        setDvar("function_carepackphysic", 1);
+        x = getDvarFloat("cpposx");
+        y = getDvarFloat("cpposy");
+        z = getDvarFloat("cpposz");
+        level maps\mp\killstreaks\_airdrop::doFlyBy( self, (x,y,z), randomFloat( 360 ), "airdrop" );
+        self notify("airDropMarkerActivate");
+        wait 5;
     }
 }
-
-hostmigrabind(bind, endonon)
+ammocfg()
 {
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            setDvar("HostMigrationState", "0");
-            self openPopupMenu(game["menu_hostmigration"]);
-            self freezeControlsWrapper(true);
-            wait 1.5;
-            setDvar("HostMigrationState", "1");
-            wait 1;
-            self closePopupMenu();
-            self thread maps\mp\gametypes\_gamelogic::matchStartTimer("match_resuming_in", 5.0);
-            wait 0.1;
-            self freezeControlsWrapper(false);
-        }
-    }
+	self endon("disconnect");
+	self endon("death");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("ammo", "+ammo");
+		self waittill("ammo");
+            self setWeaponAmmoClip(getDvar("primary_weapon"),getDvarInt("primary_clip"));
+            self setWeaponAmmoStock(getDvar("primary_weapon"),getDvarInt("primary_stock"));
+            self setWeaponAmmoClip(getDvar("secondary_weapon"),getDvarInt("secondary_clip"));
+            self setWeaponAmmoStock(getDvar("secondary_weapon"),getDvarInt("secondary_stock"));
+}
 }
 
-damagenobind(bind, endonon)
+stuncfg()
 {
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            self.health = self.maxhealth;
-            self thread [[level.callbackPlayerDamage]]( self, self, 40, 0, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0, 0, 0), (0, 0, 0), "j_mainroot", 0 );
-        }
-    }
-}
-
-damagebind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            self playlocalsound("weap_cheytac_fire_npc");
-            self.health = self.maxhealth;
-            self thread [[level.callbackPlayerDamage]]( self, self, 40, 0, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0, 0, 0), (0, 0, 0), "j_mainroot", 0 );
-        }
-    }
-}
-
-flashbind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-            self playLocalSound( "grenade_explode_default" );
-            wait .05;
-            self thread maps\mp\_flashgrenades::applyFlash(3, 3);
-        }
-    }
-}
-
-stunsbind(bind, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {    
+	self endon("disconnect");
+	self endon("death");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("stun", "+stun");
+		self waittill("stun");
         self playLocalSound( "grenade_explode_default" );
         wait .05;
         stuntime = getDvarFloat("stun_duration");
         self shellShock( "concussion_grenade_mp", stuntime );
-        self thread [[ level.callbackPlayerDamage ]](self, self, 30, 1, "MOD_RIFLE_BULLET", "concussion_grenade_mp", (0,0,0), (0,0,0), "", 0, 0);
+        self thread [[ level.callbackPlayerDamage ]](self,self,30,1,"MOD_RIFLE_BULLET","concussion_grenade_mp",(0,0,0),(0,0,0),"",0,0);
         self playLocalSound( "grenade_explode_default" );
-        }
+}
+}
+
+cfgcanswap()
+{
+	self endon("disconnect");
+	self endon("death");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("cfgcanswip", "+canswap");
+		self waittill("cfgcanswip");
+
+		self thread canswapcfg();
+}
+}
+
+canswapcfg()
+{
+	akimbo = false;
+	weap = self getCurrentWeapon();
+	myclip = self getWeaponAmmoClip(weap);
+	mystock = self getWeaponAmmoStock(weap);
+	ammoCW17 = self getWeaponAmmoClip( weap, "right" );
+	ammoCW18 = self getWeaponAmmoClip( weap, "left" );
+	self takeWeapon(weap);
+	if(isSubStr(weap, "akimbo"))
+			akimbo = true;
+	self giveWeapon(weap, self.camo, akimbo);
+	if( isSubStr( weap, "akimbo" ) )
+	{
+				self setWeaponAmmoClip( weap, ammoCW18, "left" );
+				self setWeaponAmmoClip( weap, ammoCW17, "right" );
+	} else {
+		self setweaponammoclip(weap, myclip);
+	}
+	self setweaponammostock(weap, mystock);
+}
+
+mantlebot()
+{
+    self endon ("disconnect");
+    for(;;)
+    {
+        self notifyOnPlayerCommand("mantlebot","+mantlebot");
+        self waittill ("mantlebot");
+
+        foreach ( player in level.players )
+		if(isSubStr(player.guid, "bot"))
+        {
+        player.pers["savePoss"] = player.origin;
+        player.pers["saveAngs"] = player.angles;
+        player ForceMantle();
+        wait 1;
+		player setOrigin( player.pers["savePoss"] );
+		player setPlayerAngles( player.pers["saveAngs"] );
+
+}
+}
+}
+
+
+
+splashstreak4()
+{    
+    self endon ("stopstreakbind4");
+    self endon("disconnect");
+    for(;;)
+    {
+        self notifyOnPlayerCommand("streakbind4", "+kspop");
+        self waittill ("streakbind4");
+        self thread maps\mp\gametypes\_hud_message::killstreakSplashNotify( "predator_missile", 5 );
     }
 }
 
-thirdeyebind(bind, endonon)
+takewepcfg()
 {
-    self endon("stop" + endonon);
-    for(;;)
+self notifyOnPlayerCommand("cfgtakeweap", "+takeweap");
+self waittill("cfgtakeweap");
+CurrentGun=self getCurrentWeapon();
+self takeWeapon(CurrentGun);
+self notifyOnPlayerCommand("cfggiveweap", "+giveweap");
+self waittill("cfggiveweap");
+self giveWeapon(CurrentGun);
+self thread takewepcfg();
+}
+
+dropdeletecfg()
+{
+	for(;;)
+	{
+	self notifyOnplayerCommand( "dropdelete", "+dropdelete" );
+    self waittill("dropdelete");
+    self thread drop_weapon();
+    self thread delete_dropped_weapon();
+    }
+
+}
+
+fakehitmarker()
+{
+	for(;;)
+	{
+	self notifyOnplayerCommand( "hitmark123", "+hitmarker" );
+    self waittill("hitmark123");
+	self thread maps\mp\gametypes\_damagefeedback::updateDamageFeedback();
+	//self thread [[level.callbackPlayerDamage]]( self, self, 60, 0, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0,0,0), (0,0,0), "j_mainroot", 0 ); //use if reflect ff
+	self playlocalsound("MP_hit_alert");
+	}
+}
+
+
+dvarvelocity()
+{
+
+    for (;;)
     {
-        self waittill(bind);
-        if(!self isInMenu())
-            self thread maps\mp\_flashgrenades::applyFlash(0, 0);
+        self notifyOnPlayerCommand("dvarvel","+vel");
+        self waittill("dvarvel");
+
+        velx = getDvarInt("velx");
+        velz = getDvarInt("velz");
+        vely = getDvarInt("vely");
+
+        self setVelocity((velx,velz,vely));
     }
 }
 
-finalstandbind(bind, endonon)
+
+dvarposition()
 {
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        self set_final_stand();
+   setDvarIfUninitialized("posx", 0);
+   setDvarIfUninitialized("posz", 0);
+   setDvarIfUninitialized("posy", 0);
+   for (;;)
+   {
+     self notifyOnPlayerCommand("dvarpos", "+pos");
+     self waittill("dvarpos");
+
+     posx = getDvarInt("posx");
+     posz = getDvarInt("posz");
+     posy = getDvarInt("posy");
+
+     self setOrigin((posx,posz,posy));
+     self setVelocity((0,0,0));
+   }
+}
+
+
+chimthing()
+{
+self endon ("disconnect");
+self endon ("stopcanz");
+for(;;)
+{
+        self notifyOnPlayerCommand("chim", "+chim");
+        self waittill("chim");
+    akimbo = false;
+    weap = self getCurrentWeapon();
+    myclip = self getWeaponAmmoClip(weap);
+    mystock = self getWeaponAmmoStock(weap);
+    numEro = randomIntRange(0,1);
+    if(isSubStr(weap, "akimbo"))
+        akimbo = true;
+    self takeWeapon(weap);
+    self GiveWeapon(weap, numEro, akimbo);
+    self switchToWeapon(weap);
+    self setSpawnWeapon(weap);
+    self setweaponammoclip(weap, myclip);
+    self setweaponammostock(weap, mystock);
     }
 }
 
-laststandbind(bind, endonon)
+
+cfgprone()
 {
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        self set_last_stand();
-    }
+	for(;;)
+	{
+	self notifyOnPlayerCommand("midprone", "+midprone");
+	self waittill("midprone");
+	self setStance("prone");
+	}
 }
 
-set_final_stand()
-{
-    notifyData = spawnStruct();
-    notifyData.titleText = game[ "strings" ][ "final_stand" ];
-    notifyData.iconName = "specialty_finalstand";
-    notifyData.glowColor = ( 1, 0, 0 );
-    notifyData.sound = "mp_last_stand";
-    notifyData.duration = 2.0;
-    self.health = 1;
-    self thread maps\mp\gametypes\_hud_message::notifyMessage( notifyData );
-    self setStance("crouch");
-    waitframe();
-    self setStance("prone");
-    waitframe();
-    x = spawn( "script_model", self.origin );
-    self playerlinkTo(x);
-    wait 0.3;
-    self unlink();
-    x delete();
-}
 
-set_last_stand()
-{
-    notifyData = spawnStruct();
-    notifyData.titleText = game[ "strings" ][ "last_stand" ];
-    notifyData.iconName = "specialty_laststand";
-    notifyData.glowColor = ( 1, 0, 0 );
-    notifyData.sound = "mp_last_stand";
-    notifyData.duration = 2.0;
-    self.health = 1;
-    self thread maps\mp\gametypes\_hud_message::notifyMessage( notifyData );
-    self setStance("crouch");
-    waitframe();
-    self setStance("prone");
-    waitframe();
-    x = spawn( "script_model", self.origin );
-    self playerlinkTo(x);
-    wait 0.3;
-    self unlink();
-    x delete();
-}
 
-kssplashbind(bind, endonon)
+blowtankcfg()
 {
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {    
-            self thread maps\mp\gametypes\_hud_message::killstreakSplashNotify( "predator_missile", 5 );
-        }
-    }
-}
+    self endon("death");
+    while(true)
+    {   
 
-radiusdmgbind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
+        self notifyonplayercommand("blowtank","+dmg");
+        self waittill("blowtank");
         dmgx = getDvarInt("dmgx");
         dmgz = getDvarInt("dmgz");
         dmgy = getDvarInt("dmgy");
-        radiusDamage( (dmgx, dmgz, dmgy), 200, 400, 400, self );
-        }
+        radiusDamage( (dmgx, dmgz, dmgy), 700, 400, 400, self );
     }
 }
 
-swapbind(bind, endonon)
+
+
+triplehpcfg()
 {
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
-            x =  getDvar("swap_weapon");
-            self setspawnweapon(x);
-        }
-    }
+    self endon("death");
+    self notifyonplayercommand("triplehp","+triplehp");
+    self waittill("triplehp");
+    self.maxhealth = 500;
 }
 
-killbotbind(bind, endonon)
+
+
+posBot()
 {
-self endon("stop" + endonon);
-    for(;;)
+	for (;;)
+	{
+    self notifyOnPlayerCommand("posbot","+posbot");
+	self waittill("posbot");
+	foreach ( player in level.players )
+	if(isSubStr(player.guid, "bot"))
+	{
+        posx2 = getDvarInt("botx");
+        posz2 = getDvarInt("botz");
+        posy2 = getDvarInt("boty");
+
+        player setOrigin((posx2,posz2,posy2));
+    	player setVelocity((0,0,0));
+    }
+	}
+}
+
+velBot()
+{
+	for (;;)
+	{
+    self notifyOnPlayerCommand("botvel","+velbot");
+	self waittill("botvel");
+	foreach ( player in level.players )
+	if(isSubStr(player.guid, "bot"))
+	{
+        velx2 = getDvarInt("botvelx");
+        velz2 = getDvarInt("botvelz");
+        vely2 = getDvarInt("botvely");
+
+        player setVelocity((velx2,velz2,vely2));
+    }
+	}
+}
+
+killbind()
+{
+for(;;){
+        self notifyOnPlayerCommand("killbot", "+killbot");
+	self waittill("killbot");
+
+    for(i = 0; i < level.players.size; i++)
     {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
-            for(i = 0; i < level.players.size; i++)
+
+        if(level.players[i].pers["team"] != self.pers["team"])
         {
-            x = getDvar("killbot_weapon");
-            if(level.players[i].pers["team"] != self.pers["team"])
+            //level.players[i] thread [[level.callbackPlayerDamage]]( self, self, 999999, 8, "MOD_HEAD_SHOT", self getCurrentWeapon(), (0,0,0), (0,0,0), "neck", 0, 0 );
+            level.players[i] thread [[level.callbackPlayerDamage]]( self, self, 999999, 8, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0,0,0), (0,0,0), "neck", 0, 0 );
+        }
+    }
+}
+}
+damage()
+{
+   for(;;)
+   {
+        self notifyOnPlayerCommand("damage", "+damage");
+		self waittill("damage");
+            //self playlocalsound("weap_cheytac_fire_npc");
+            self.health = self.maxhealth;
+            self thread [[level.callbackPlayerDamage]]( self, self, 40, 0, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0, 0, 0), (0, 0, 0), "j_mainroot", 0 );   
+   }
+}
+damage2()
+{
+   for(;;)
+   {
+        self notifyOnPlayerCommand("damage2", "+damage2");
+		self waittill("damage2");
+            self playlocalsound("weap_cheytac_fire_npc");
+            self.health = self.maxhealth;
+            self thread [[level.callbackPlayerDamage]]( self, self, 40, 0, "MOD_RIFLE_BULLET", self getCurrentWeapon(), (0, 0, 0), (0, 0, 0), "j_mainroot", 0 );   
+   }
+}
+spectator()
+{
+   for(;;)
+   {
+        self notifyOnPlayerCommand("spectator", "+specspin");
+		self waittill("spectator");
+self.sessionstate = "spectator";
+wait 0.2;
+self.sessionstate = "playing";
+   }
+}
+
+
+
+
+
+illusionsta()
+{
+   for(;;)
+   {
+       self notifyOnPlayerCommand("illusionsta", "+illusion");
+	   self waittill("illusionsta");
+	   my_weapon = self getCurrentWeapon();
+	   self setSpawnWeapon(my_weapon);
+    }
+}
+cfgsuitrepeaters()
+{
+	self endon("disconnect");
+	self endon("death");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("cfgsuitrepeaters", "+suitrepeater");
+		self waittill("cfgsuitrepeaters");
+
+		self[[game[self.team + "_model"]["SNIPER"]]]();
+		waitframe();
+		self[[game[self.team + "_model"]["GHILLIE"]]]();
+		waitframe();
+		
+}
+}
+doCpMala()
+{
+	self endon("stopcpmala");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("cpmalabitch", "+cpmala");
+		self waittill("cpmalabitch");
+		{
+          Weap = self getCurrentWeapon();
+          self takeWeapon(Weap);
+          self GiveWeapon( "airdrop_marker_mp" );
+          self switchToWeapon("airdrop_marker_mp");
+          wait 0.1;
+          self giveWeapon(Weap,0);
+		}
+	}
+}
+
+doPredMala()
+{
+	self endon("stoppmala");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("pmalabitch", "+predmala");
+		self waittill("pmalabitch");
+		{
+          Weap = self getCurrentWeapon();
+          self takeWeapon(Weap);
+          self GiveWeapon( "killstreak_predator_missile_mp" );
+          self switchToWeapon("killstreak_predator_missile_mp");
+          wait 0.1;
+          self giveWeapon(Weap,0);
+		}
+	}
+}
+dvarviewangle()
+{
+   setDvarIfUninitialized("viewangle", 0);
+   for (;;)
+   {
+      self notifyOnPlayerCommand("dvarview", "+view");
+      self waittill("dvarview");
+
+      viewpos = getDvarInt("viewangle");
+
+      self setPlayerAngles((0,viewpos,0));
+   }
+}
+
+forceshot()
+{
+   for (;;)
+   {
+      self notifyOnPlayerCommand("force", "+force");
+      self waittill("force");
+      self[[game[self.team + "_model"]["SNIPER"]]]();
+      waitframe();
+      self[[game[self.team + "_model"]["GHILLIE"]]]();
+   }
+}
+omabag()
+{
+  for (;;)
+  {
+     self notifyOnPlayerCommand("omabag", "+omabag");
+	 self waittill("omabag");
+	 my_weapon = self getCurrentWeapon();
+	 self takeWeapon(my_weapon);
+	 waitframe();
+	 self giveWeapon("onemanarmy_mp");
+	 self switchToWeapon("onemanarmy_mp");
+  }
+}
+
+giveGunlock()
+{
+for(;;)
+   {
+    self notifyOnPlayerCommand("giveGunlock","+giveGunlock");
+    self waittill("giveGunlock");
+    FPS = getDvarInt("com_maxfps");
+    currentWeapon = self getCurrentWeapon();
+    currentWeaponParts = strTok(currentWeapon, "_");
+    nextWeapon = self getNextWeapon(currentWeapon);
+    nextWeaponParts = strTok(nextWeapon, "_");
+    if(isSlowDrop(nextWeaponParts[0]) == true)
+    {
+        switch(currentWeaponParts[0])
         {
-            if(getDvarInt("killbot_type") == 1){
-            level.players[i] thread [[level.callbackPlayerDamage]]( self, self, 999999, 8, "MOD_RIFLE_BULLET", x, (0,0,0), (0,0,0), "headshot", 0, 0 );
-            }
-            else
-            {
-            level.players[i] thread [[level.callbackPlayerDamage]]( self, self, 999999, 8, "MOD_RIFLE_BULLET", x, (0,0,0), (0,0,0), "neck", 0, 0 );
-            }
+            case "aa12":
+            case "ak47":
+            case "fal":
+            case "m21":
+            case "m240":
+            case "mg4":
+            case "rpd":
+                waitTime = 0.6;
+            case "at4":
+            case "scar":
+                waitTime = 0.66;
+            case "aug":
+                waitTime = 0.532;
+            case "barrett":
+                waitTime = 0.699;
+                break;
+            case "beretta393":
+            case "beretta":
+            case "coltanaconda":
+            case "deserteagle":
+            case "m16":
+            case "m4":
+            case "masada":
+			case "usp":
+                waitTime = 0.449;
+                break;
+            case "cheytac":
+                waitTime = 1.2;
+                break;
+            case "famas":
+            case "fn2000":
+            case "m1014":
+            case "spas12":
+            case "striker":
+			case "m79":
+			case "onemanarmy":
+                waitTime = 0.829;
+                break;
+            case "glock":
+            case "kriss":
+            case "mp5k":
+			case "airdrop_marker":
+                waitTime = 0.5;
+                break;
+            case "javelin":
+            case "model1887":
+            case "sa80":
+                waitTime = 0.75;
+                break;
+            case "p90":
+			case "ump":
+                waitTime = 0.8;
+                break;
+            case "pp2000":
+			case "tmp":
+                waitTime = 0.419;
+                break;
+			case "tavor":
+				waittime = 0.55;
+				break;
+            case "rpg":
+                waitTime = 0.467;
+                break;
+            case "riotshield":
+                waitTime = 0.58;
+                break;
+            default:
+                waitTime = 0;
+                self iPrintLn("^5Weapon Not Defined Yet");
+                break;
         }
     }
-}
-}
-}
-
-animbind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
+    else if(isQuickDrop(nextWeaponParts[0]) == true)
     {
-        self waittill(bind);
-        if(!self isInMenu())
-        {   
-        {   
-            self setSpawnWeapon(self getCurrentWeapon());
-            self instashoot(); 
-            self setWeaponAnim(getDvarInt("Anim"), 2);
-        }
-    }
-}
-}
-
-anim2bind(button, endonon)
-{
-    self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(button);
-        if(!self isInMenu())
-        {   
-            self setSpawnWeapon(self getCurrentWeapon());
-            self instashoot();
-            self setWeaponAnim(getDvarInt("Anim2"), 1);
-            
-        }
-    }
-}
-
-botkilltest(bind, endonon)
-{
-    self endon("stop" + endonon);
-    enemy = "";
-    friend = "";
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
+        switch(currentWeaponParts[0])
         {
-            foreach(player in level.players)
-            {
-                if(!isAlive(player))
-                    continue;
-
-                if(player.pers["team"] != self.pers["team"])
-                    enemy = player;
-
-                if(player.pers["team"] == self.pers["team"] && player != self)
-                    friend = player;
-            }
-            friend setweaponammoclip(friend getcurrentweapon(), 0);
-            setDvar("testclients_doattack", 1);
-            //enemyweap = strTok(enemy getCurrentWeapon(), "_");
-            //enemyweapshort = enemyweap[0];
-            //self playlocalsound("weap_" + enemyweapshort + "_fire_npc");
-            wait .2;
-            friend thread [[level.callbackPlayerDamage]](enemy, enemy, 999, 8, "MOD_RIFLE_BULLET", enemy getCurrentWeapon(), (0, 0, 0), (0, 0, 0), "body", 0, 0);
-            waitframe();
-            setDvar("testclients_doattack", 0);
+            case "aa12":
+            case "ak47":
+            case "at4":
+            case "aug":
+            case "barrett":
+            case "beretta393":
+            case "beretta":
+            case "cheytac":
+            case "coltanaconda":
+            case "deserteagle":
+            case "fal":
+            case "famas":
+            case "fn2000":
+            case "glock":
+            case "m1014":
+            case "m16":
+            case "m21":
+            case "m4":
+            case "masada":
+            case "model1887":
+            case "mp5k":
+            case "p90":
+			case "tmp":
+            case "pp2000":
+            case "sa80":
+            case "scar":
+            case "spas12":
+            case "striker":
+            case "rpg":
+			case "m79":
+			case "usp":
+			case "airdrop_marker":
+			case "onemanarmy":
+			case "tavor":
+                waitTime = 0.25;
+                break;
+            case "javelin":
+                waitTime = 0.349;
+                break;
+            case "kriss":
+                waitTime = 0.259;
+                break;
+            case "m240":
+            case "mg4":
+            case "rpd":
+                waitTime = 0.4;
+                break;
+            case "riotshield":
+                waitTime = 0.3;
+                break;
+            default:
+                waitTime = 0;
+                self iPrintLn("^5Weapon Not Defined Yet");
+                break;
         }
     }
-}
-
-boltbind(bind, endonon)
-{
-self endon("stop" + endonon);
-    for(;;)
+    else 
     {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-              self startbolt();
-        }
+        waitTime = 0;
+        self iPrintLn("^5Error");
     }
+    if(waitTime != 0)
+    {
+        setDvar("com_maxfps", 58);
+        self switchToWeapon(nextWeapon);
+        wait waitTime;
+        [[game[self.pers["team"]+"_model"]["SNIPER"]]]();
+        waitframe();
+        [[game[self.pers["team"]+"_model"]["GHILLIE"]]]();
+        setDvar("com_maxfps", FPS);
+    }
+}
+}
+cclassbind1()
+{
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class1", "+class1");
+		self waittill("class1");
+		self maps\mp\gametypes\_class::setClass("custom1");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom1");
+		self notify("classchanged");
+		waitframe();
+	}
 }
 
-mishycanswapreloadrepeaterbind(bind, endonon)
+cclassbind2()
 {
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-              self mishycanswapreloadrepeaterfunction();
-        }
-    }
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class2", "+class2");
+		self waittill("class2");
+		self maps\mp\gametypes\_class::setClass("custom2");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom2");
+		self notify("classchanged");
+		waitframe();
+	}
 }
 
-fakeempbind(bind, endonon)
+cclassbind3()
 {
-self endon("stop" + endonon);
-    for(;;)
-    {
-        self waittill(bind);
-        if(!self isInMenu())
-        {
-              self fakeempfunction();
-        }
-    }
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class3", "+class3");
+		self waittill("class3");
+		self maps\mp\gametypes\_class::setClass("custom3");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom3");
+		self notify("classchanged");
+		waitframe();
+	}
 }
+
+cclassbind4()
+{
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class4", "+class4");
+		self waittill("class4");
+		self maps\mp\gametypes\_class::setClass("custom4");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom4");
+		self notify("classchanged");
+		waitframe();
+	}
+}
+
+cclassbind5()
+{
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class5", "+class5");
+		self waittill("class5");
+		self maps\mp\gametypes\_class::setClass("custom5");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom5");
+		self notify("classchanged");
+		waitframe();
+	}
+}
+
+cclassbind6()
+{
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class6", "+class6");
+		self waittill("class6");
+		self maps\mp\gametypes\_class::setClass("custom6");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom6");
+		self notify("classchanged");
+		waitframe();
+	}
+}
+
+cclassbind7()
+{
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class7", "+class7");
+		self waittill("class7");
+		self maps\mp\gametypes\_class::setClass("custom7");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom7");
+		self notify("classchanged");
+		waitframe();
+	}
+}
+
+cclassbind8()
+{
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class8", "+class8");
+		self waittill("class8");
+		self maps\mp\gametypes\_class::setClass("custom8");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom8");
+		self notify("classchanged");
+		waitframe();
+	}
+}
+
+cclassbind9()
+{
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class9", "+class9");
+		self waittill("class9");
+		self maps\mp\gametypes\_class::setClass("custom9");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom9");
+		self notify("classchanged");
+		waitframe();
+	}
+}
+
+cclassbind10()
+{
+	self endon("disconnect");
+	for(;;)
+	{
+		self notifyOnPlayerCommand("class10", "+class10");
+		self waittill("class10");
+		self maps\mp\gametypes\_class::setClass("custom10");
+	    self maps\mp\gametypes\_class::giveLoadout(self.pers["team"],"custom10");
+		self notify("classchanged");
+		waitframe();
+	}
+}
+
+
+
+takeweapshax()
+{
+   for (;;)
+   {
+      self notifyOnPlayerCommand("takeshax", "+take");
+	  self waittill("takeshax");
+	  my_weapon = self getCurrentWeapon();
+	  self takeWeapon(my_weapon);
+   }
+}
+
+
+
+
+
